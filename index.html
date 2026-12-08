@@ -1,20 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI WORLD – Explore Artificial Intelligence</title>
+<meta name="description" content="AI WORLD is an educational directory of AI tools: chatbots, image, video, coding, voice and research tools with creators, launch dates, features, pros and cons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<style>
-    h1{
-        color: bisque;
-    }
-</style>
-
-<h1>
-    Hii Ai
-</h1>
 <body>
-    
+<header class="nav" id="top">
+  <a class="brand" href="#top">AI&nbsp;WORLD</a>
+  <nav id="menu" aria-label="Main">
+    <a href="#tools">Tools</a><a href="#categories">Categories</a><a href="#news">Updates</a><a href="#history">History</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </nav>
+  <button id="theme" class="icon" aria-label="Toggle theme">◐</button>
+  <button id="burger" class="icon" aria-label="Open menu">☰</button>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Discover The World of <span class="grad">Artificial Intelligence</span></h1>
+  <p>Explore AI tools, technologies, creators and innovations shaping our future.</p>
+  <form class="searchbar" id="heroSearch" role="search">
+    <input id="heroInput" type="search" placeholder="Search AI tools, e.g. Claude" aria-label="Search AI tools">
+    <button class="btn" type="submit">Explore AI</button>
+  </form>
+</section>
+
+<section id="tools" class="wrap">
+  <h2>AI tools directory</h2>
+  <div class="filters">
+    <input id="search" type="search" placeholder="Search by name" aria-label="Search by name">
+    <select id="cat" aria-label="Category"></select>
+    <select id="price" aria-label="Pricing"><option value="all">Free &amp; paid</option><option>Free</option><option>Freemium</option><option>Paid</option></select>
+    <select id="sort" aria-label="Sort"><option value="az">A → Z</option><option value="za">Z → A</option></select>
+  </div>
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="empty" hidden>No tools match your search. Clear a filter or try another name.</p>
+</section>
+
+<section id="categories" class="wrap"><h2>Popular categories</h2><div id="cats" class="grid small"></div></section>
+<section id="news" class="wrap"><h2>Latest AI updates</h2><div id="newsList" class="grid small"></div><p class="note">Release news moves fast. Each tool page links to its official site for current announcements.</p></section>
+<section id="about" class="wrap"><h2>About AI World</h2><p class="lead">AI World is an educational guide to the AI tools people use every day. We list who built each tool, when it launched, what it does well and where it falls short, so you can pick the right one.</p></section>
+<section id="history" class="wrap"><h2>History &amp; timeline of AI</h2><ol id="timeline" class="timeline"></ol></section>
+<section class="wrap"><h2>Famous AI companies</h2><div id="companies" class="chips"></div></section>
+<section id="faq" class="wrap"><h2>Frequently asked questions</h2><div id="faqList"></div></section>
+<section id="contact" class="wrap"><h2>Contact</h2>
+  <form id="contactForm" class="card form">
+    <input required placeholder="Your name" aria-label="Name"><input required type="email" placeholder="Email" aria-label="Email">
+    <textarea required rows="4" placeholder="Suggest a tool or ask a question" aria-label="Message"></textarea>
+    <button class="btn" type="submit">Send message</button><p id="sent" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer><p>© 2026 AI World. Information is for education; verify details on official sites.</p>
+<p class="social"><a href="https://x.com" rel="noopener" target="_blank">X</a><a href="https://www.linkedin.com" rel="noopener" target="_blank">LinkedIn</a><a href="https://github.com" rel="noopener" target="_blank">GitHub</a><a href="https://www.youtube.com" rel="noopener" target="_blank">YouTube</a></p></footer>
+
+<div id="modal" class="modal" hidden><div class="sheet card" role="dialog" aria-modal="true" aria-labelledby="mTitle"><button id="close" class="icon" aria-label="Close">✕</button><div id="mBody"></div></div></div>
+<script src="script.js"></script>
 </body>
 </html>
